@@ -187,6 +187,30 @@ body{background:#fff8e9;color:#45382f;font-family:'DM Sans',sans-serif}
 .foot{color:#a59686}
 @media(max-width:760px){.shell{padding:16px 14px 45px}.top{margin-bottom:30px}.hero{grid-template-columns:1fr}.hero h1{font-size:49px}.levels{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:23px}.stat span{font-size:9px}.section h2{font-size:23px}}
 
+
+/* === TYPOGRAPHY FIX: CLEAN MODERN SANS === */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+body,button,input,textarea,select,.logo,.status,.eyebrow,
+.hero h1,.quote,.quote small,.stat strong,.stat span,
+.primary,.section h2,.level h3,.level .number,.level button,
+.chip,.studyTop,.word,.pron,.translation,.example,.secondary,
+.testQ,.answers button,.feedback,.foot{
+  font-family:'Manrope',sans-serif!important;
+  font-style:normal!important;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.logo{font-size:23px!important;font-weight:800!important;letter-spacing:-.7px!important}
+.hero h1{font-size:clamp(38px,5.5vw,64px)!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-2.5px!important}
+.section h2{font-size:24px!important;font-weight:800!important;letter-spacing:-.8px!important}
+.quote{font-size:21px!important;line-height:1.45!important;font-weight:700!important}
+.stat strong{font-size:27px!important;font-weight:800!important}
+.level .number{font-size:34px!important;font-weight:800!important;letter-spacing:-1px!important}
+.level h3{font-size:16px!important;font-weight:800!important}
+.primary,.level button,.secondary{font-size:12px!important;font-weight:800!important;letter-spacing:.2px!important}
+.word{font-size:clamp(32px,5vw,48px)!important;font-weight:800!important;letter-spacing:-1.8px!important;line-height:1.12!important}
+.chip{font-size:12px!important;font-weight:700!important}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
