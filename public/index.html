@@ -414,7 +414,8 @@ const sets=[
 ["Thoughtful","Ойлы / қамқор","Внимательный / вдумчивый","That was a thoughtful thing to say."],
 ["Defensive","Өзін қорғауға тырысатын","Защитная реакция","He became defensive when asked about it."],
 ["Flustered","Сасқалақтаған","Смущённый / растерянный","I got flustered during the interview."],
-["At ease","Өзін еркін сезіну","Непринуждённо","I feel more at ease speaking English."]
+["At ease","Өзін еркін сезіну","Непринуждённо","I feel more at ease speaking English."],
+["Resilient","Қиындыққа төзімді / тез қалпына келетін","Стойкий","She's resilient and learns from difficult experiences."]
 ]]
 ];
 const categories=sets.map(s=>s[0]);let nextWordId=0;let all=sets.flatMap(s=>s[1].map(w=>({en:w[0],kz:w[1],ru:w[2],ex:w[3],cat:s[0],id:nextWordId++})));
