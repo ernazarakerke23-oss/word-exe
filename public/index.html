@@ -292,49 +292,64 @@ function begin(n){let unlocked=n===0||all.slice((n-1)*30,n*30).every(x=>state.ma
 function startLevel(){let n=Math.min(2,Math.floor(state.mastered.length/30));begin(n)}
 function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<30){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">US English · tap 🔊 to hear it</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary" onclick="speak('+JSON.stringify(w.en).replace(/</g,"\\u003c")+')">🔊 LISTEN</button><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
 let activeAudio=null;
+let audioAttempt=0;
 function speak(t){
-  const button=[...document.querySelectorAll("#cardArea button")].find(b=>b.textContent.includes("LISTEN"));
+  const button=[...document.querySelectorAll("#cardArea button")].find(b=>/LISTEN|PLAYING/.test(b.textContent));
   const label=document.querySelector("#cardArea .pron");
   if(activeAudio){activeAudio.pause();activeAudio=null;}
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  if(button){button.disabled=true;button.textContent="▶ PLAYING…";}
-  if(label) label.textContent="Playing American English pronunciation…";
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  if(button){button.disabled=true;button.textContent="LOADING AUDIO…";}
+  if(label)label.textContent="Loading US English audio…";
 
-  // Play a real audio pronunciation first. This works in browsers where
-  // the built-in speech synthesis engine is missing or has no installed voice.
-  const audioUrl="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q="+encodeURIComponent(t);
-  const audio=new Audio(audioUrl);
-  activeAudio=audio;
-  let fallbackStarted=false;
-  const restore=()=>{
+  const urls=[
+    "https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q="+encodeURIComponent(t),
+    "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q="+encodeURIComponent(t)
+  ];
+  audioAttempt=0;
+  const restore=(message)=>{
     if(button){button.disabled=false;button.textContent="🔊 LISTEN";}
-    if(label) label.textContent="US English · tap 🔊 to hear it";
+    if(label)label.textContent=message||"US English · tap 🔊 to hear it";
     activeAudio=null;
   };
-  const fallback=()=>{
-    if(fallbackStarted)return;
-    fallbackStarted=true;
-    audio.onerror=null;
-    if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
-      restore();
-      if(label) label.textContent="Audio could not load. Check your internet connection and try again.";
+  const tryAudio=()=>{
+    if(audioAttempt>=urls.length){useBrowserVoice();return;}
+    const audio=new Audio();
+    activeAudio=audio;
+    audio.preload="auto";
+    audio.onended=()=>restore();
+    audio.onerror=()=>{audioAttempt++;tryAudio();};
+    audio.oncanplay=()=>{
+      if(label)label.textContent="Playing American English…";
+    };
+    audio.src=urls[audioAttempt];
+    const p=audio.play();
+    if(p&&p.catch)p.catch(()=>{audioAttempt++;tryAudio();});
+  };
+  const useBrowserVoice=()=>{
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+      restore("This browser blocks audio playback. Open the site in Chrome or Edge.");
       return;
     }
     const synth=window.speechSynthesis;
-    const utterance=new SpeechSynthesisUtterance(t);
-    utterance.lang="en-US";
-    utterance.rate=0.88;
-    const voices=synth.getVoices();
-    const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-    if(voice)utterance.voice=voice;
-    utterance.onend=restore;
-    utterance.onerror=()=>{restore();if(label)label.textContent="Audio playback failed. Try opening the site in Chrome."};
-    try{synth.cancel();synth.speak(utterance);}catch(e){restore();}
+    const say=()=>{
+      const voices=synth.getVoices();
+      const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+      const u=new SpeechSynthesisUtterance(t);
+      u.lang="en-US";u.rate=.88;
+      if(voice)u.voice=voice;
+      u.onend=()=>restore();
+      u.onerror=()=>restore("Voice playback was blocked. Try Chrome/Edge and check device volume.");
+      try{synth.cancel();synth.speak(u);if(label)label.textContent="Using your browser's English voice…";}
+      catch(e){restore("Could not start audio. Check browser sound permissions.");}
+    };
+    if(synth.getVoices().length)say();
+    else{
+      let finished=false;
+      const timer=setTimeout(()=>{if(!finished){finished=true;say();}},900);
+      synth.onvoiceschanged=()=>{if(!finished){finished=true;clearTimeout(timer);say();}};
+    }
   };
-  audio.onended=restore;
-  audio.onerror=fallback;
-  const playPromise=audio.play();
-  if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(fallback);
+  tryAudio();
 }
 function mark(ok){let w=queue[pos];if(ok){if(!state.mastered.includes(w.id))state.mastered.push(w.id)}else{queue.push(w)}pos++;save();showCard()}
 function startTest(){mode="test";testIndex=0;wrong=[];testScore=0;queue=all.slice(activeLevel*30,(activeLevel+1)*30);testNext()}
