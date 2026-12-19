@@ -62,6 +62,68 @@ body{background-color:var(--bg);background-image:radial-gradient(#ffffff15 1px,t
 .foot{color:#8e8496}
 @media(max-width:760px){.shell{padding:16px 14px 45px}.top{margin-bottom:32px}.logo{font-size:39px}.hero{grid-template-columns:1fr}.hero h1{font-size:65px}.levels{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:29px}.stat span{font-size:9px}.section h2{font-size:31px}}
 
+
+/* === SOFT PASTEL EDITION === */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
+:root{--bg:#fbf7f5;--panel:#fffdfc;--line:#eee2e8;--blue:#9bb8df;--pink:#e9b9cb;--cyan:#a9cfc5;--text:#514957;--muted:#968b99;--yellow:#f3dba5;--purple:#c8b9df}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 5%,#f6e7ef 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#e8f1ee 0,transparent 30%),linear-gradient(180deg,#fbf7f5,#f8f6fa 65%,#f5f8f6);color:var(--text);font-family:'DM Sans',sans-serif}
+.shell{max-width:1160px;padding:28px 24px 64px}
+.top{padding:15px 20px;background:#ffffffb8;border:1px solid #eee4e9;border-radius:22px;box-shadow:0 8px 28px #8e788b12;margin-bottom:42px;backdrop-filter:blur(12px)}
+.logo{font:900 25px 'Nunito',sans-serif;letter-spacing:1px;background:linear-gradient(100deg,#a18dbd,#d79eb5 58%,#9dbeb4);color:transparent;background-clip:text}
+.status{border:1px solid #dce9e3;border-radius:30px;background:#f4faf7;color:#7da99c;font:700 11px 'DM Sans';letter-spacing:.8px;padding:9px 14px}
+.hero{grid-template-columns:1.2fr .8fr;gap:25px}
+.eyebrow{color:#9c89b4;font:800 10px 'Nunito';letter-spacing:2px}
+.hero h1{font:900 clamp(38px,6vw,68px)/1.04 'Nunito';letter-spacing:-2px;margin:15px 0;color:#5a5062}
+.shine{background:linear-gradient(100deg,#b59acb,#e1a9c0 55%,#9bbfb3);color:transparent;background-clip:text}
+.sub{color:#8c8290;font-size:15px;line-height:1.8}
+.panel{background:#ffffffd9;border:1px solid #eee4eb;border-radius:25px;box-shadow:0 12px 35px #8f7c9115,inset 0 1px #fff}
+.heroCard{min-height:250px;padding:26px;background:linear-gradient(145deg,#fffafd,#f3f8f5);position:relative}
+.heroCard:after{content:'✿';position:absolute;right:22px;bottom:2px;font-size:78px;color:#d8cce7;opacity:.35;pointer-events:none}
+.quote{font:800 21px/1.45 'Nunito';color:#8d779f;margin:18px 0}
+.quote small{display:block;color:#a6b7ae;font:700 10px 'DM Sans';margin-top:14px;letter-spacing:1px}
+.stats{gap:12px;margin-top:25px}
+.stat{background:#ffffffb8;border:1px solid #eee7ec;border-radius:17px;padding:14px;box-shadow:0 5px 16px #8e788b0b}
+.stat strong{font:900 27px 'Nunito';color:#a58dbb}
+.stat span{font:700 10px 'DM Sans';color:#9b909e;letter-spacing:.4px}
+.primary{border:0;border-radius:15px;padding:14px 22px;background:linear-gradient(110deg,#c7b4df,#e9bfd0 58%,#b9d7cb);color:#554b60;font:800 14px 'Nunito';letter-spacing:.5px;box-shadow:0 7px 18px #b9a5c633;transition:.2s}
+.primary:hover{filter:saturate(1.08);transform:translateY(-2px);box-shadow:0 10px 22px #b9a5c644}
+.section{margin-top:48px}
+.sectionHead{margin-bottom:18px}
+.section h2{font:900 23px 'Nunito';color:#65596d;letter-spacing:-.3px}
+.muted{color:#9a909d}
+.levels{gap:17px}
+.level{padding:21px;background:linear-gradient(145deg,#fff,#fdfafd);border:1px solid #eee5ed;border-radius:21px;box-shadow:0 8px 22px #97859b12;transition:.2s}
+.level:nth-child(2){background:linear-gradient(145deg,#fff,#f7fbf9)}
+.level:nth-child(3){background:linear-gradient(145deg,#fff,#fbf8ff)}
+.level:hover{transform:translateY(-3px);box-shadow:0 12px 26px #97859b20}
+.level .number{font:900 34px 'Nunito';color:#b39bc9}
+.level h3{font:800 16px 'Nunito';color:#675c6c}
+.level p{color:#968c99;font-size:12px;line-height:1.6}
+.level button,.secondary{border:1px solid #e8dce8;background:#faf6fb;color:#81718e;border-radius:12px;padding:10px 14px;font:800 12px 'Nunito';box-shadow:0 3px 9px #8c7c9210}
+.level button:hover,.secondary:hover{background:#f1eaf6;border-color:#d8c8e5}
+.level.locked{opacity:.58}
+.bar{height:7px;background:#f1edf2;border:0;border-radius:20px;overflow:hidden;margin:15px 0}
+.bar i{background:linear-gradient(90deg,#b8d8cc,#d6c4e8,#edc3d3);border-radius:20px}
+.categories{gap:9px}
+.chip{border:1px solid #eae2eb;background:#ffffffb8;padding:9px 14px;border-radius:30px;font:700 12px 'DM Sans';color:#887e8d;box-shadow:0 3px 9px #8c7c9208}
+.chip.active{border-color:#d6c5e5;background:#eee7f5;color:#806c98;box-shadow:0 3px 10px #c5b3d422}
+.study{border:1px solid #e9e0e9;border-radius:24px;box-shadow:0 12px 32px #96839b18;background:linear-gradient(145deg,#fff,#fbf8fc)}
+.studyTop{color:#9a909d}
+.word{font:900 clamp(32px,6vw,49px) 'Nunito';color:#a18bb7;letter-spacing:-1px;margin:35px 0 8px}
+.pron{color:#83aa9f;font-weight:700}
+.translation{font-size:17px;color:#615767}
+.example{color:#968b99;line-height:1.7}
+.actions{gap:11px}
+.secondary.good{border-color:#cce4d9;background:#f2faf5;color:#6f9c8b}
+.secondary.again{border-color:#efd4df;background:#fff6f9;color:#bd879e}
+.answers{gap:11px}
+.answers button{border:1px solid #e9e1eb;border-radius:14px;background:#fff;color:#716677;box-shadow:0 3px 10px #95859a0c;padding:14px}
+.answers button:hover{border-color:#d3c1e4;background:#faf6fd}
+.feedback{color:#79a99a}
+.foot{color:#b0a6b2}
+@media(max-width:760px){.shell{padding:16px 14px 45px}.top{margin-bottom:30px}.hero{grid-template-columns:1fr}.hero h1{font-size:47px}.levels{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:23px}.stat span{font-size:9px}.section h2{font-size:21px}}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
