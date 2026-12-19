@@ -255,7 +255,7 @@ html,body,body *{
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
 <div class="panel heroCard"><div><div class="eyebrow">✦ DAILY TRANSMISSION</div><p class="quote" id="quote"></p></div><div class="muted">A little English every day goes a long way.</div></div></section>
-<section class="section"><div class="sectionHead"><div><div class="eyebrow">YOUR TRAINING PATH</div><h2>Choose your level</h2></div><span class="muted">30 words · 1 level</span></div><div class="levels" id="levels"></div></section>
+<section class="section"><div class="sectionHead"><div><div class="eyebrow">YOUR TRAINING PATH</div><h2>Choose your level</h2></div><span class="muted">50 words · 20 levels</span></div><div class="levels" id="levels"></div></section>
 <section class="section"><div class="sectionHead"><div><div class="eyebrow">WORD UNIVERSE</div><h2>Explore categories</h2></div><span class="muted">American English</span></div><div class="categories" id="categories"></div><p class="muted" id="categoryInfo">Choose a category to focus your practice.</p></section>
 <section class="panel study" id="study"><div class="studyTop"><span id="studyLabel">LEVEL 01 · WORD 01/50</span><button class="secondary" onclick="closeStudy()">✕ CLOSE</button></div><div class="bar"><i id="studyBar"></i></div><div id="cardArea"></div></section>
 <div class="foot">WORD.exe // BUILT FOR CURIOUS MINDS // YOUR PROGRESS IS SAVED ON THIS DEVICE</div></main>
@@ -418,19 +418,70 @@ const sets=[
 ["Resilient","Қиындыққа төзімді / тез қалпына келетін","Стойкий","She's resilient and learns from difficult experiences."]
 ]]
 ];
-const categories=sets.map(s=>s[0]);let nextWordId=0;let all=sets.flatMap(s=>s[1].map(w=>({en:w[0],kz:w[1],ru:w[2],ex:w[3],cat:s[0],id:nextWordId++})));
-const levelNames=["Vocabulary Builder","Natural American English","Emotions & nuance"];
+const categoryNames=["Everyday English","American Slang","Funny Stories & Humor","Scary Stories","Sad Moments & Support","Love & Relationships","Gossip & Chit-chat","Storytelling","School Life","Comebacks & Witty Replies","Arguments & Opinions","Internet & Memes","Mild Swear Words"];
+const levelTitles=["Everyday foundations","Natural conversations","Emotions & reactions","American slang mix","Funny stories & humor","School & social life","Love, friendship & feelings","Storytelling skills","Gossip & casual chat","Comebacks & witty replies","Arguments & opinions","Internet culture & memes","Sad moments & support","Mystery & scary storytelling","Nuanced expressions","Confident conversations","Idioms & phrasal verbs","Advanced reactions","Real-life fluency","Fluent expression"];
+const levelNames=levelTitles;
+let nextWordId=0;
+const all=sets.flatMap((s,si)=>s[1].map((w,i)=>{
+ const phrase=w[0].toLowerCase();
+ let cat;
+ if(/slang|sus|cringe|slay|low-key|high-key|no cap|bet|fomo|glow up|vibe|obsessed|hits different/.test(phrase))cat="American Slang";
+ else if(/school|homework|teacher|class|exam|presentation/.test(phrase))cat="School Life";
+ else if(/love|heart|jealous|friend|relationship|miss/.test(phrase))cat="Love & Relationships";
+ else if(/sad|cry|sorry|comfort|support|heartbroken|devastated|miserable/.test(phrase))cat="Sad Moments & Support";
+ else if(/gossip|rumor|heard|apparently|talk|catch up/.test(phrase))cat="Gossip & Chit-chat";
+ else if(/story|plot|scene|happened|eventually|meanwhile/.test(phrase))cat="Storytelling";
+ else if(/funny|laugh|joke|dead|witty|humor/.test(phrase))cat="Funny Stories & Humor";
+ else if(/scary|fear|afraid|terrified|creepy|mystery/.test(phrase))cat="Scary Stories";
+ else if(/argue|argument|disagree|point|opinion|convince|perspective/.test(phrase))cat="Arguments & Opinions";
+ else if(/comeback|reply|response|nail|cut to the chase/.test(phrase))cat="Comebacks & Witty Replies";
+ else if(/internet|meme|online|viral|post/.test(phrase))cat="Internet & Memes";
+ else if(/damn|hell|crap|screw/.test(phrase))cat="Mild Swear Words";
+ else cat=categoryNames[(i+si*7)%categoryNames.length];
+ return {en:w[0],kz:w[1],ru:w[2],ex:w[3],cat,id:nextWordId++};
+}));
+const activeLevels=3,totalLevels=20,wordsPerLevel=50;
 const state=JSON.parse(localStorage.getItem("wordexe-progress-v2")||'{"mastered":[],"current":0}');
 let activeLevel=0,queue=[],pos=0,mode="learn",testIndex=0,wrong=[],selectedCategory="All",testScore=0;
 const save=()=>{localStorage.setItem("wordexe-progress-v2",JSON.stringify(state));renderStats();renderLevels()};
-function renderStats(){document.getElementById("mastered").textContent=state.mastered.length;document.getElementById("levelStat").textContent=String(Math.min(3,Math.floor(state.mastered.length/50)+1)).padStart(2,"0");document.getElementById("percent").textContent=Math.round(state.mastered.length/150*100)+"%"}
-function renderLevels(){let el=document.getElementById("levels");el.innerHTML="";for(let n=0;n<3;n++){let ids=all.slice(n*50,(n+1)*50).map(x=>x.id),done=ids.filter(id=>state.mastered.includes(id)).length,unlocked=n===0||all.slice((n-1)*50,n*50).every(x=>state.mastered.includes(x.id));let d=document.createElement("div");d.className="panel level"+(unlocked?"":" locked");d.innerHTML='<div class="number">0'+(n+1)+'</div><h3>'+levelNames[n]+'</h3><p>'+done+' / 50 words mastered · '+(unlocked?"Available":"🔒 Complete the previous level first")+'</p><div class="bar"><i style="width:'+done/50*100+'%"></i></div><button '+(unlocked?"":"disabled")+' onclick="begin('+n+')">'+(done===50?"REVIEW LEVEL": "OPEN LEVEL ↗")+'</button>';el.appendChild(d)}}
-function renderCats(){let e=document.getElementById("categories");["All",...categories].forEach(c=>{let b=document.createElement("button");b.className="chip"+(selectedCategory===c?" active":"");b.textContent=c;b.onclick=()=>{selectedCategory=c;renderCats();let n=c==="All"?all.length:all.filter(w=>w.cat===c).length;document.getElementById("categoryInfo").textContent=c==="All"?"All vocabulary across 3 levels.":c+" · "+n+" phrases. Each level still unlocks after mastering all 30 words.";};e.appendChild(b)})}
+function renderStats(){
+ document.getElementById("mastered").textContent=state.mastered.length;
+ const completed=Math.min(totalLevels,Math.floor(state.mastered.length/wordsPerLevel)+1);
+ document.getElementById("levelStat").textContent=String(completed).padStart(2,"0");
+ document.getElementById("percent").textContent=Math.round(state.mastered.length/(totalLevels*wordsPerLevel)*100)+"%";
+}
+function renderLevels(){
+ const el=document.getElementById("levels");el.innerHTML="";
+ for(let n=0;n<totalLevels;n++){
+  const ready=n<activeLevels,ids=ready?all.slice(n*wordsPerLevel,(n+1)*wordsPerLevel).map(x=>x.id):[];
+  const done=ids.filter(id=>state.mastered.includes(id)).length;
+  const unlocked=ready&&(n===0||all.slice((n-1)*wordsPerLevel,n*wordsPerLevel).every(x=>state.mastered.includes(x.id)));
+  const d=document.createElement("div");d.className="panel level"+(unlocked?"":" locked");
+  const title=levelTitles[n];
+  d.innerHTML='<div class="number">'+String(n+1).padStart(2,"0")+'</div><h3>'+title+'</h3><p>'+(ready?done+' / 50 words mastered · '+(unlocked?"Available":"🔒 Complete the previous level first"):"50 new words · Coming soon")+'</p><div class="bar"><i style="width:'+(ready?done/50*100:0)+'%"></i></div><button '+(unlocked?'onclick="begin('+n+')"':'disabled')+'>'+(ready?(done===50?"REVIEW LEVEL":"OPEN LEVEL ↗"):"COMING SOON")+'</button>';
+  el.appendChild(d);
+ }
+}
+function renderCats(){
+ let e=document.getElementById("categories");e.innerHTML="";
+ ["All",...categoryNames].forEach(cat=>{
+  let b=document.createElement("button");b.className="chip"+(selectedCategory===cat?" active":"");b.textContent=cat;
+  b.onclick=()=>{selectedCategory=cat;renderCats();let n=cat==="All"?all.length:all.filter(w=>w.cat===cat).length;document.getElementById("categoryInfo").textContent=cat==="All"?"Mixed topics from the available levels.":cat+" · "+n+" phrases currently available across the first 3 levels.";};
+  e.appendChild(b);
+ });
+}
 const quotes=["Small steps every day add up to big changes.","Confidence comes from practice, not perfection.","Make mistakes. Learn phrases. Keep going.","A new word is a new way to express yourself.","You don't need perfect English to start speaking."];
 document.getElementById("quote").innerHTML=quotes[Math.floor(Date.now()/86400000)%quotes.length]+'<small>DAILY BOOST · WORD.exe</small>';
-function begin(n){let unlocked=n===0||all.slice((n-1)*50,n*50).every(x=>state.mastered.includes(x.id));if(!unlocked)return;activeLevel=n;queue=all.slice(n*50,(n+1)*50);if(selectedCategory!=="All")queue=queue.filter(x=>x.cat===selectedCategory);queue=queue.filter(x=>!state.mastered.includes(x.id));if(!queue.length)queue=all.slice(n*50,(n+1)*50);pos=0;mode="learn";document.getElementById("study").classList.add("show");document.getElementById("study").scrollIntoView({behavior:"smooth"});showCard()}
-function startLevel(){let n=Math.min(2,Math.floor(state.mastered.length/50));begin(n)}
-
+function begin(n){
+ let unlocked=n===0||all.slice((n-1)*wordsPerLevel,n*wordsPerLevel).every(x=>state.mastered.includes(x.id));
+ if(n>=activeLevels||!unlocked)return;
+ activeLevel=n;queue=all.slice(n*wordsPerLevel,(n+1)*wordsPerLevel);
+ if(selectedCategory!=="All")queue=queue.filter(x=>x.cat===selectedCategory);
+ queue=queue.filter(x=>!state.mastered.includes(x.id));
+ if(!queue.length)queue=all.slice(n*wordsPerLevel,(n+1)*wordsPerLevel);
+ pos=0;mode="learn";document.getElementById("study").classList.add("show");document.getElementById("study").scrollIntoView({behavior:"smooth"});showCard();
+}
+function startLevel(){let n=0;for(let i=0;i<activeLevels;i++){if(i===0||all.slice((i-1)*wordsPerLevel,i*wordsPerLevel).every(x=>state.mastered.includes(x.id)))n=i;}begin(n)}
 function kazakhPronunciation(phrase){
   const known={
     "what's":"уотс","up":"ап","no":"ноу","worries":"уориз","whatsapp":"уотсап",
@@ -463,7 +514,7 @@ function kazakhPronunciation(phrase){
   return phrase.toLowerCase().split(/(\s+|[?!.,:;'-]+)/).map(part=>/^[a-z]+$/i.test(part)?wordSound(part):part).join("");
 }
 
-function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<30){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">Оқылуы: '+kazakhPronunciation(w.en)+'</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
+function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<50){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL '+String(activeLevel+1).padStart(2,'0')+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">Оқылуы: '+kazakhPronunciation(w.en)+'</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
 let activeAudio=null;
 let audioAttempt=0;
 function speak(t){
@@ -527,7 +578,7 @@ function speak(t){
 function mark(ok){let w=queue[pos];if(ok){if(!state.mastered.includes(w.id))state.mastered.push(w.id)}else{queue.push(w)}pos++;save();showCard()}
 function startTest(){mode="test";testIndex=0;wrong=[];testScore=0;queue=all.slice(activeLevel*50,(activeLevel+1)*50);testNext()}
 function testNext(){if(testIndex>=queue.length){if(testScore===50){queue.forEach(w=>{if(!state.mastered.includes(w.id))state.mastered.push(w.id)});save();document.getElementById("cardArea").innerHTML='<div class="eyebrow">LEVEL COMPLETE</div><h2>YOU DID IT ✦</h2><p class="translation">50 / 50 correct. The next level is now unlocked.</p><button class="primary" onclick="closeStudy();renderLevels()">CONTINUE ↗</button>';}else{document.getElementById("cardArea").innerHTML='<div class="eyebrow">TEST RESULTS</div><h2>'+testScore+' / 50 correct</h2><p class="muted">Review the words you missed, then try the test again. The next level stays locked until you get 50/50.</p><button class="primary" onclick="startTest()">TRY AGAIN ↻</button>';}return}
-let w=queue[testIndex],opts=[w.kz];while(opts.length<4){let candidate=all[Math.floor(Math.random()*all.length)].kz;if(!opts.includes(candidate))opts.push(candidate)}opts.sort(()=>Math.random()-.5);document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · TEST '+(testIndex+1)+'/50';document.getElementById("studyBar").style.width=(testIndex/50*100)+'%';document.getElementById("cardArea").innerHTML='<div class="eyebrow">CHOOSE THE CORRECT MEANING</div><div class="word">'+w.en+'</div><div class="testQ">What does this phrase mean?</div><div class="answers">'+opts.map(o=>'<button onclick="answer('+JSON.stringify(o).replace(/</g,"\\u003c")+')">'+o+'</button>').join("")+'</div><div class="feedback" id="feedback"></div>'}
+let w=queue[testIndex],opts=[w.kz];while(opts.length<4){let candidate=all[Math.floor(Math.random()*all.length)].kz;if(!opts.includes(candidate))opts.push(candidate)}opts.sort(()=>Math.random()-.5);document.getElementById("studyLabel").textContent='LEVEL '+String(activeLevel+1).padStart(2,'0')+' · TEST '+(testIndex+1)+'/50';document.getElementById("studyBar").style.width=(testIndex/50*100)+'%';document.getElementById("cardArea").innerHTML='<div class="eyebrow">CHOOSE THE CORRECT MEANING</div><div class="word">'+w.en+'</div><div class="testQ">What does this phrase mean?</div><div class="answers">'+opts.map(o=>'<button onclick="answer('+JSON.stringify(o).replace(/</g,"\\u003c")+')">'+o+'</button>').join("")+'</div><div class="feedback" id="feedback"></div>'}
 function answer(a){let w=queue[testIndex],ok=a===w.kz;if(ok)testScore++;else wrong.push(w);document.querySelectorAll(".answers button").forEach(b=>{b.disabled=true;if(b.textContent===w.kz)b.style.borderColor="#62dcb1"});document.getElementById("feedback").textContent=ok?"Correct ✓":"Not quite — correct answer: "+w.kz;testIndex++;setTimeout(testNext,850)}
 function closeStudy(){document.getElementById("study").classList.remove("show")}
 renderStats();renderLevels();renderCats();
