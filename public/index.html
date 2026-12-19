@@ -5,6 +5,63 @@
 :root{--bg:#080812;--panel:#111120;--line:#34334d;--blue:#6b8cff;--pink:#ff69c9;--cyan:#62e9ff;--text:#f4f3ff;--muted:#a7a5c2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#25204a 0,transparent 36%),radial-gradient(ellipse at 90% 18%,#172e49 0,transparent 30%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}.shell{max-width:1180px;margin:auto;padding:26px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:44px}.logo{font:800 22px Orbitron;letter-spacing:2px;background:linear-gradient(110deg,#fff,#9daaff 40%,#ffb9ed 75%,#fff);color:transparent;background-clip:text}.status{border:1px solid #4b496d;border-radius:30px;padding:9px 14px;color:#c9c8e4;font-size:12px;letter-spacing:1px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:stretch}.eyebrow{color:var(--cyan);font:600 11px Orbitron;letter-spacing:3px}.hero h1{font:800 clamp(36px,6vw,68px)/1.02 Orbitron;margin:14px 0 16px;letter-spacing:-2px}.shine{background:linear-gradient(100deg,#fff,#a7baff 40%,#ff9de3 75%,#fff);color:transparent;background-clip:text}.sub{color:var(--muted);font-size:16px;max-width:590px;line-height:1.7}.panel{background:linear-gradient(145deg,#17172aee,#0d0d19ee);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #0006,inset 0 1px #ffffff12}.heroCard{padding:25px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px}.quote{font-size:19px;line-height:1.5;margin:16px 0}.quote small{display:block;color:var(--muted);font-size:11px;margin-top:12px;letter-spacing:1px}.stats{display:flex;gap:12px;margin-top:24px}.stat{flex:1;background:#ffffff08;border:1px solid #ffffff12;border-radius:15px;padding:14px}.stat strong{display:block;font:700 25px Orbitron}.stat span{font-size:11px;color:var(--muted)}.primary{border:0;border-radius:14px;padding:15px 22px;background:linear-gradient(110deg,#637fff,#9c69ef 55%,#f06bc7);font-weight:700;box-shadow:0 8px 25px #816dff44}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.section{margin-top:46px}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:17px}.section h2{font:700 20px Orbitron;margin:0}.muted{color:var(--muted);font-size:13px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level{padding:19px;position:relative;overflow:hidden}.level h3{margin:10px 0 6px;font:600 16px Orbitron}.level p{color:var(--muted);font-size:12px;line-height:1.5}.level .number{font:700 30px Orbitron;color:#a9b6ff}.level button{margin-top:10px;border:1px solid #55547a;background:#ffffff0a;border-radius:10px;padding:9px 12px;font-size:12px}.level.locked{opacity:.55}.bar{height:6px;background:#ffffff12;border-radius:9px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#a879ff,var(--pink));width:0}.categories{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chip{border:1px solid #44435f;background:#ffffff08;padding:9px 13px;border-radius:30px;font-size:12px;color:#d7d5ed}.chip.active{border-color:#8b9aff;background:#777dff25;color:white}.study{display:none;padding:clamp(18px,4vw,34px);max-width:760px;margin:26px auto}.study.show{display:block}.studyTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.word{font:700 clamp(30px,6vw,48px) Orbitron;margin:35px 0 8px;overflow-wrap:anywhere}.pron{color:var(--cyan);font-size:14px}.translation{font-size:17px;margin:22px 0 8px}.example{color:var(--muted);line-height:1.6;font-style:italic}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.secondary{border:1px solid #565474;background:#ffffff0b;border-radius:12px;padding:13px 18px}.secondary.good{border-color:#62dcb1;color:#8fffd0}.secondary.again{border-color:#ff91ca;color:#ffb4dc}.testQ{font-size:19px;margin:25px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answers button{text-align:left;padding:14px;border-radius:12px;border:1px solid #4b4969;background:#ffffff09}.answers button:hover{border-color:var(--cyan)}.feedback{margin-top:14px;min-height:24px;color:var(--cyan)}.foot{text-align:center;color:#686782;font-size:11px;margin-top:48px;letter-spacing:1px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.levels{grid-template-columns:1fr}.top{margin-bottom:28px}.answers{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}}
+
+/* === SPIDER-VERSE COMIC REDESIGN === */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+:root{--bg:#08080d;--panel:#15131d;--line:#393143;--blue:#39d7ff;--pink:#ff2e9f;--cyan:#a7ff31;--text:#fff9ed;--muted:#b7afc1;--yellow:#ffe329;--purple:#8e35ff}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:radial-gradient(#ffffff15 1px,transparent 1px),radial-gradient(ellipse at 15% 0%,#5d1a8b55 0,transparent 35%),radial-gradient(ellipse at 95% 40%,#ff2e9f22 0,transparent 32%);background-size:7px 7px,auto,auto;color:var(--text);font-family:'Space Grotesk',sans-serif}
+.shell{max-width:1240px;padding:24px 26px 70px}
+.top{border:2px solid #f8f0e4;background:#111016;box-shadow:7px 7px 0 var(--pink);padding:15px 20px;margin-bottom:42px;position:relative}
+.logo{font:48px/1 'Bangers',cursive;letter-spacing:2px;color:var(--yellow);background:none;-webkit-text-stroke:1px #17131d;text-shadow:3px 3px 0 var(--pink),6px 6px 0 #000}
+.logo span{color:var(--cyan)!important}
+.status{border:2px solid var(--cyan);border-radius:2px;background:#101a20;color:var(--cyan);font:700 11px 'Space Grotesk';padding:9px 13px;box-shadow:3px 3px 0 #000}
+.hero{grid-template-columns:1.3fr .7fr;gap:26px}
+.eyebrow{color:var(--cyan);font:700 12px 'Space Grotesk';letter-spacing:2px;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+.hero h1{font:clamp(54px,8vw,100px)/.88 'Bangers',cursive;letter-spacing:1px;margin:18px 0 20px;text-transform:uppercase;text-shadow:4px 4px 0 var(--pink),8px 8px 0 #000;transform:rotate(-1deg);transform-origin:left}
+.shine{background:linear-gradient(90deg,var(--yellow),#ff7b21 48%,var(--pink));color:transparent;background-clip:text;-webkit-background-clip:text}
+.sub{color:#e3dce9;font-size:16px;line-height:1.75;max-width:590px}
+.panel{background:linear-gradient(145deg,#201b2b,#100f16);border:2px solid #f4e9de;border-radius:5px;box-shadow:7px 7px 0 var(--purple),0 15px 45px #0009;position:relative;overflow:hidden}
+.heroCard{min-height:285px;padding:25px;background-image:radial-gradient(#ffffff18 1px,transparent 1px),linear-gradient(135deg,#22152e,#111019 70%);background-size:8px 8px,auto}
+.heroCard:after{content:'POW!';position:absolute;right:-9px;bottom:-30px;font:76px 'Bangers';color:#ffffff0b;transform:rotate(-13deg);pointer-events:none}
+.quote{font:32px/1.12 'Bangers',cursive;letter-spacing:.5px;color:var(--yellow);margin:22px 0}
+.quote small{font:700 10px 'Space Grotesk';color:var(--cyan);margin-top:18px}
+.stats{gap:14px}
+.stat{background:#16131e;border:1px solid #5b5066;border-radius:3px;padding:14px;box-shadow:4px 4px 0 #000}
+.stat strong{font:36px 'Bangers';color:var(--yellow);text-shadow:2px 2px 0 var(--pink)}
+.stat span{font-size:10px;letter-spacing:1px;color:#d2c9d9}
+.primary{border:2px solid #fff4e8;border-radius:3px;padding:14px 24px;background:var(--pink);font:24px 'Bangers';letter-spacing:1px;color:white;text-shadow:2px 2px 0 #7b1550;box-shadow:5px 5px 0 var(--yellow);transition:.15s}
+.primary:hover{filter:brightness(1.12);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--yellow)}
+.section{margin-top:58px}
+.sectionHead{margin-bottom:22px}
+.section h2{font:36px 'Bangers';letter-spacing:1px;text-transform:uppercase;text-shadow:3px 3px 0 var(--purple)}
+.levels{grid-template-columns:repeat(3,1fr);gap:20px}
+.level{padding:22px;background:linear-gradient(145deg,#1d1826,#100f15);border:2px solid #e9dfd3;border-radius:4px;box-shadow:6px 6px 0 var(--pink);transition:.18s}
+.level:nth-child(2){box-shadow:6px 6px 0 var(--cyan)}
+.level:nth-child(3){box-shadow:6px 6px 0 var(--yellow)}
+.level:hover{transform:translateY(-5px) rotate(-.5deg)}
+.level .number{font:54px 'Bangers';color:var(--yellow);text-shadow:3px 3px 0 var(--pink)}
+.level h3{font:27px 'Bangers';letter-spacing:.5px;text-transform:uppercase}
+.level p{color:#d0c7d7;font-size:13px;line-height:1.6}
+.level button,.secondary{border:1px solid #e7dce7;background:#201a29;border-radius:3px;padding:10px 14px;font:18px 'Bangers';letter-spacing:.5px;box-shadow:3px 3px 0 #000}
+.level button:hover,.secondary:hover{background:#3b234a}
+.level.locked{opacity:.55;filter:grayscale(.5)}
+.bar{height:9px;background:#08070c;border:1px solid #62556c;border-radius:0;margin:16px 0}
+.bar i{background:linear-gradient(90deg,var(--cyan),var(--yellow),var(--pink))}
+.categories{gap:10px}
+.chip{border:1px solid #76677d;background:#17131e;padding:9px 14px;border-radius:2px;font-weight:700;color:#eee4f0;box-shadow:3px 3px 0 #000}
+.chip.active{border-color:var(--yellow);background:var(--purple);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.study{border:2px solid #fff4e8;border-radius:4px;box-shadow:8px 8px 0 var(--cyan);background:radial-gradient(#ffffff12 1px,transparent 1px),linear-gradient(140deg,#21152c,#100e16);background-size:8px 8px,auto}
+.studyTop{color:#d4c9dc}
+.word{font:clamp(42px,7vw,68px)/1 'Bangers';letter-spacing:1px;color:var(--yellow);text-shadow:4px 4px 0 var(--pink);margin:38px 0 12px}
+.pron{color:var(--cyan);font-weight:700}
+.translation{font-size:20px;font-weight:700}
+.example{color:#d1c5d9;font-size:15px}
+.answers button{border:1px solid #786780;border-radius:3px;background:#211a2a;font-weight:600;box-shadow:3px 3px 0 #000}
+.answers button:hover{border-color:var(--yellow);background:#3a214c}
+.foot{color:#8e8496}
+@media(max-width:760px){.shell{padding:16px 14px 45px}.top{margin-bottom:32px}.logo{font-size:39px}.hero{grid-template-columns:1fr}.hero h1{font-size:65px}.levels{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:29px}.stat span{font-size:9px}.section h2{font-size:31px}}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
