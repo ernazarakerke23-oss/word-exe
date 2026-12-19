@@ -211,6 +211,42 @@ body,button,input,textarea,select,.logo,.status,.eyebrow,
 .word{font-size:clamp(32px,5vw,48px)!important;font-weight:800!important;letter-spacing:-1.8px!important;line-height:1.12!important}
 .chip{font-size:12px!important;font-weight:700!important}
 
+
+/* === FINAL CLEAN TYPOGRAPHY + NO TEXT SHADOWS === */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+html,body,body *{
+  font-family:'Manrope',Arial,sans-serif!important;
+  text-shadow:none!important;
+  -webkit-text-stroke:0!important;
+}
+.hero h1{
+  font-family:'Manrope',Arial,sans-serif!important;
+  font-size:clamp(36px,5.2vw,62px)!important;
+  line-height:1.12!important;
+  font-weight:800!important;
+  letter-spacing:-2.6px!important;
+  transform:none!important;
+  color:#554236!important;
+  text-shadow:none!important;
+}
+.hero h1 .shine{
+  background:none!important;
+  -webkit-text-fill-color:#c98298!important;
+  color:#c98298!important;
+  text-shadow:none!important;
+}
+.eyebrow,.section h2,.level h3,.level .number,.quote,.stat strong,.word,
+.primary,.secondary,.chip,.status,.logo{
+  text-shadow:none!important;
+  font-family:'Manrope',Arial,sans-serif!important;
+}
+.logo{font-size:23px!important;font-weight:800!important;letter-spacing:-.7px!important}
+.eyebrow{font-size:11px!important;font-weight:800!important;letter-spacing:1.4px!important}
+.section h2{font-size:23px!important;font-weight:800!important;letter-spacing:-.7px!important}
+.word{font-size:clamp(32px,5vw,47px)!important;font-weight:800!important;letter-spacing:-1.6px!important;line-height:1.15!important;color:#b97889!important}
+.quote{font-size:21px!important;font-weight:700!important}
+.primary,.secondary,.level button{font-size:13px!important;font-weight:800!important;letter-spacing:0!important}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
@@ -255,7 +291,23 @@ document.getElementById("quote").innerHTML=quotes[Math.floor(Date.now()/86400000
 function begin(n){let unlocked=n===0||all.slice((n-1)*30,n*30).every(x=>state.mastered.includes(x.id));if(!unlocked)return;activeLevel=n;queue=all.slice(n*30,(n+1)*30);if(selectedCategory!=="All")queue=queue.filter(x=>x.cat===selectedCategory);queue=queue.filter(x=>!state.mastered.includes(x.id));if(!queue.length)queue=all.slice(n*30,(n+1)*30);pos=0;mode="learn";document.getElementById("study").classList.add("show");document.getElementById("study").scrollIntoView({behavior:"smooth"});showCard()}
 function startLevel(){let n=Math.min(2,Math.floor(state.mastered.length/30));begin(n)}
 function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<30){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">US English · tap 🔊 to hear it</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary" onclick="speak('+JSON.stringify(w.en).replace(/</g,"\\u003c")+')">🔊 LISTEN</button><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
-function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}
+function speak(t){
+  if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+    alert("Audio playback is not supported in this browser. Try opening WORD.exe in Chrome or Edge.");
+    return;
+  }
+  const synth=window.speechSynthesis;
+  synth.cancel();
+  const utterance=new SpeechSynthesisUtterance(t);
+  utterance.lang="en-US";
+  utterance.rate=0.88;
+  utterance.pitch=1;
+  const voices=synth.getVoices();
+  const englishVoice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(englishVoice) utterance.voice=englishVoice;
+  utterance.onerror=(event)=>{console.warn("Speech playback error:",event.error);};
+  synth.speak(utterance);
+}
 function mark(ok){let w=queue[pos];if(ok){if(!state.mastered.includes(w.id))state.mastered.push(w.id)}else{queue.push(w)}pos++;save();showCard()}
 function startTest(){mode="test";testIndex=0;wrong=[];testScore=0;queue=all.slice(activeLevel*30,(activeLevel+1)*30);testNext()}
 function testNext(){if(testIndex>=queue.length){if(testScore===30){queue.forEach(w=>{if(!state.mastered.includes(w.id))state.mastered.push(w.id)});save();document.getElementById("cardArea").innerHTML='<div class="eyebrow">LEVEL COMPLETE</div><h2>YOU DID IT ✦</h2><p class="translation">30 / 30 correct. The next level is now unlocked.</p><button class="primary" onclick="closeStudy();renderLevels()">CONTINUE ↗</button>';}else{document.getElementById("cardArea").innerHTML='<div class="eyebrow">TEST RESULTS</div><h2>'+testScore+' / 30 correct</h2><p class="muted">Review the words you missed, then try the test again. The next level stays locked until you get 30/30.</p><button class="primary" onclick="startTest()">TRY AGAIN ↻</button>';}return}
