@@ -247,6 +247,10 @@ html,body,body *{
 .quote{font-size:21px!important;font-weight:700!important}
 .primary,.secondary,.level button{font-size:13px!important;font-weight:800!important;letter-spacing:0!important}
 
+
+/* Kazakh-letter pronunciation guide */
+.pron{font-family:'Manrope',Arial,sans-serif!important;color:#82966b!important;font-size:16px!important;font-weight:700!important;line-height:1.55}
+
 </style></head><body><main class="shell">
 <header class="top"><div class="logo">WORD<span style="color:#ff8bd5">.exe</span></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; EN-US</div></header>
 <section class="hero"><div><div class="eyebrow">UPGRADE YOUR EVERYDAY ENGLISH</div><h1>Your words.<br><span class="shine">Your world.</span></h1><p class="sub">Real American English for real conversations. Learn useful words, slang and phrases one level at a time.</p><button class="primary" onclick="startLevel()">START LEARNING ↗</button><div class="stats"><div class="stat"><strong id="mastered">0</strong><span>WORDS MASTERED</span></div><div class="stat"><strong id="levelStat">01</strong><span>CURRENT LEVEL</span></div><div class="stat"><strong id="percent">0%</strong><span>YOUR PROGRESS</span></div></div></div>
@@ -290,7 +294,40 @@ const quotes=["Small steps every day add up to big changes.","Confidence comes f
 document.getElementById("quote").innerHTML=quotes[Math.floor(Date.now()/86400000)%quotes.length]+'<small>DAILY BOOST · WORD.exe</small>';
 function begin(n){let unlocked=n===0||all.slice((n-1)*30,n*30).every(x=>state.mastered.includes(x.id));if(!unlocked)return;activeLevel=n;queue=all.slice(n*30,(n+1)*30);if(selectedCategory!=="All")queue=queue.filter(x=>x.cat===selectedCategory);queue=queue.filter(x=>!state.mastered.includes(x.id));if(!queue.length)queue=all.slice(n*30,(n+1)*30);pos=0;mode="learn";document.getElementById("study").classList.add("show");document.getElementById("study").scrollIntoView({behavior:"smooth"});showCard()}
 function startLevel(){let n=Math.min(2,Math.floor(state.mastered.length/30));begin(n)}
-function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<30){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">US English · tap 🔊 to hear it</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary" onclick="speak('+JSON.stringify(w.en).replace(/</g,"\\u003c")+')">🔊 LISTEN</button><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
+
+function kazakhPronunciation(phrase){
+  const known={
+    "what's":"уотс","up":"ап","no":"ноу","worries":"уориз","whatsapp":"уотсап",
+    "i'm":"айм","i":"ай","you":"йу","your":"йор","you're":"йор","we":"уи","they":"зэй",
+    "that's":"зэтс","this":"зис","that":"зэт","the":"зэ","and":"энд","or":"ор",
+    "good":"гуд","bad":"бэд","my":"май","fair":"фэр","enough":"инаф","sounds":"саундз",
+    "down":"даун","way":"уэй","real":"риэл","for":"фор","sure":"шур","probably":"прабэбли",
+    "definitely":"дэфинитли","actually":"экчуэли","by":"бай","the":"зэ","time":"тайм",
+    "worries":"уориз","happens":"хэпэнз","hello":"хэлоу","hey":"хэй","please":"плиз",
+    "thanks":"сэнкс","thank":"сэнк","because":"бикоз","people":"пипл","friend":"фрэнд",
+    "friends":"фрэндз","school":"скул","love":"лав","miss":"мис","listen":"лисн"
+  };
+  const wordSound=(word)=>{
+    const lower=word.toLowerCase();
+    if(known[lower])return known[lower];
+    let x=lower;
+    x=x.replace(/tion/g,"шн").replace(/sion/g,"жн").replace(/ture/g,"чер");
+    x=x.replace(/igh/g,"ай").replace(/ough/g,"оу").replace(/eigh/g,"эй");
+    x=x.replace(/air/g,"эр").replace(/are/g,"эр").replace(/ere/g,"ир");
+    x=x.replace(/sh/g,"ш").replace(/ch/g,"ч").replace(/ph/g,"ф").replace(/th/g,"с");
+    x=x.replace(/wh/g,"у").replace(/qu/g,"ку").replace(/ck/g,"к").replace(/ng/g,"ң");
+    x=x.replace(/ee|ea/g,"и").replace(/oo/g,"у").replace(/ou|ow/g,"ау");
+    x=x.replace(/ai|ay/g,"эй").replace(/oi|oy/g,"ой").replace(/er|ir|ur/g,"ёр");
+    x=x.replace(/a([bcdfghjklmnpqrstvwxyz])e$/,"эй$1").replace(/i([bcdfghjklmnpqrstvwxyz])e$/,"ай$1");
+    x=x.replace(/c(?=[eiy])/g,"с").replace(/g(?=[eiy])/g,"дж");
+    x=x.replace(/a/g,"э").replace(/e/g,"э").replace(/i/g,"и").replace(/o/g,"о").replace(/u/g,"а");
+    x=x.replace(/w/g,"у").replace(/y/g,"й").replace(/j/g,"дж").replace(/g/g,"г").replace(/c/g,"к").replace(/x/g,"кс").replace(/q/g,"к").replace(/h/g,"").replace(/v/g,"в").replace(/r/g,"р").replace(/l/g,"л").replace(/b/g,"б").replace(/d/g,"д").replace(/f/g,"ф").replace(/m/g,"м").replace(/n/g,"н").replace(/p/g,"п").replace(/s/g,"с").replace(/t/g,"т").replace(/k/g,"к").replace(/z/g,"з");
+    return x;
+  };
+  return phrase.toLowerCase().split(/(\s+|[?!.,:;'-]+)/).map(part=>/^[a-z]+$/i.test(part)?wordSound(part):part).join("");
+}
+
+function showCard(){if(pos>=queue.length){if(selectedCategory!=="All"&&queue.length<30){document.getElementById("cardArea").innerHTML='<h2>Category session complete ✦</h2><p class="muted">You finished this category practice. Your level progress is saved.</p><button class="primary" onclick="closeStudy()">BACK TO LEVELS</button>';return}startTest();return}let w=queue[pos];document.getElementById("studyLabel").textContent='LEVEL 0'+(activeLevel+1)+' · WORD '+(pos+1)+'/'+queue.length;document.getElementById("studyBar").style.width=(pos/queue.length*100)+'%';document.getElementById("cardArea").innerHTML='<div class="muted">'+w.cat+'</div><div class="word">'+w.en+'</div><div class="pron">Оқылуы: '+kazakhPronunciation(w.en)+'</div><div class="translation">'+w.kz+'</div><div class="muted">'+w.ru+'</div><p class="example">“'+w.ex+'”</p><div class="actions"><button class="secondary again" onclick="mark(false)">↻ REPEAT</button><button class="secondary good" onclick="mark(true)">✓ I KNOW IT</button></div>'}
 let activeAudio=null;
 let audioAttempt=0;
 function speak(t){
